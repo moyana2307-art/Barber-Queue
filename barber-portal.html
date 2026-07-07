@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barber Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="phone-container">
+        <div id="status-bar" class="status-bar-sim"><span id="sim-time">11:14</span></div>
+
+        <div class="app-viewports">
+
+            <section id="scr-barber-signin" class="screen active">
+                <div class="scrollable-content">
+                    <h2 class="login-headline" style="margin-top:60px;">Barber Console</h2>
+                    <p class="login-subhead">Verify staff authentication credentials</p>
+                    <form onsubmit="handleBarberAuth(event)">
+                        <div class="form-group-block">
+                            <input type="text" class="form-input-control" style="padding-left:16px;" placeholder="Barber Badge ID" value="BARBER-01" required>
+                        </div>
+                        <button type="submit" class="btn-admin-dark-black" style="margin-top:20px;">Access Dashboard</button>
+                    </form>
+                </div>
+            </section>
+
+            <section id="scr-barber-dashboard" class="screen">
+                <div class="screen-header"><h3>Chair #1 Control</h3></div>
+                <div class="scrollable-content">
+                    <div class="chair-status-strip">
+                        <span>Status: <strong id="chair-status-text">Accepting Entries</strong></span>
+                        <div class="toggle-switch-pill active" id="chair-status-toggle" onclick="toggleChairStatus()"></div>
+                    </div>
+
+                    <div class="stats-overview-grid">
+                        <div class="stat-metric-box"><span class="stat-label">In Line</span><span class="stat-value" id="dash-waiting-count">3</span></div>
+                        <div class="stat-metric-box"><span class="stat-label">Backlog</span><span class="stat-value" id="dash-backlog-time">55m</span></div>
+                    </div>
+
+                    <div class="active-session-banner" id="active-session-zone">
+                        <div class="session-meta">
+                            <span class="session-avatar">👤</span>
+                            <div><h4 id="active-client-name">John M.</h4><p id="active-client-service">Taper Fade ($5)</p></div>
+                        </div>
+                        <div class="session-timer-badge" id="active-session-timer">10:25</div>
+                        <button class="btn-complete-session" onclick="completeCurrentActiveSession()">Done</button>
+                    </div>
+
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:20px; margin-bottom: 12px;">
+                        <h4 style="font-size:16px; font-weight:700;">Live Queue Matrix</h4>
+                        <span style="color: var(--primary); font-size: 13px; font-weight: 600; cursor: pointer;" onclick="navigateToBarber('scr-walkin-add')">+ Add Walk-In</span>
+                    </div>
+                    <div id="live-barber-queue-stack"></div>
+                </div>
+
+                <div class="bottom-tabs-nav">
+                    <a class="tab-item active" onclick="navigateToBarber('scr-barber-dashboard')"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M4 13h6c.55 0 1-.45 1-1V4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v8c0 .55.45 1 1 1zm0 8h6c.55 0 1-.45 1-1v-4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v4c0 .55.45 1 1 1zm10 0h6c.55 0 1-.45 1-1v-8c0-.55-.45-1-1-1h-6c-.55 0-1 .45-1 1v8c0 .55.45 1 1 1zm0-10h6c.55 0 1-.45 1-1V4c0-.55-.45-1-1-1h-6c-.55 0-1 .45-1 1v4c0 .55.45 1 1 1z"/></svg>Dash</a>
+                    <a class="tab-item" onclick="navigateToBarber('scr-barber-profile')"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5-4-8-4z"/></svg>Profile</a>
+                </div>
+            </section>
+
+            <section id="scr-walkin-add" class="screen">
+                <div class="screen-header">
+                    <button class="btn-back-arrow" onclick="navigateToBarber('scr-barber-dashboard')">‹</button>
+                    <h3>Intake</h3>
+                </div>
+                <div class="scrollable-content">
+                    <div class="admin-form-group">
+                        <label>Client Moniker Name</label>
+                        <input type="text" class="admin-input-control" id="intake-name" placeholder="e.g. David K.">
+                    </div>
+                    <div class="admin-form-group">
+                        <label>Treatment Cut</label>
+                        <select class="admin-input-control" id="intake-service" style="background:#fff;">
+                            <option value="Taper Fade" data-time="20">Taper Fade (20m)</option>
+                            <option value="Classic Fade" data-time="20">Classic Fade (20m)</option>
+                            <option value="Brush Cut" data-time="15">Brush Cut (15m)</option>
+                        </select>
+                    </div>
+                    <button class="btn-admin-dark-black" style="width:100%;" onclick="submitIntakeForm()">Push to Queue Line</button>
+                </div>
+            </section>
+
+            <section id="scr-barber-profile" class="screen">
+                <div class="screen-header"><h3>My Chair Identity</h3></div>
+                <div class="scrollable-content">
+                    <div class="profile-hero-section">
+                        <div class="profile-avatar-wrapper">
+                            <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=200" class="profile-img-circle" alt="Master Barber">
+                            <div class="online-badge"></div>
+                        </div>
+                        <h3 class="profile-fullname">Barber Marcus</h3>
+                        <p class="profile-meta-sub">Chair Senior Expert #1</p>
+                    </div>
+                    <button class="btn-admin-dark-black" style="width:100%; background:#EF4444;" onclick="navigateToBarber('scr-barber-signin')">Lock Console</button>
+                </div>
+                <div class="bottom-tabs-nav">
+                    <a class="tab-item" onclick="navigateToBarber('scr-barber-dashboard')"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M4 13h6c.55 0 1-.45 1-1V4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v8c0 .55.45 1 1 1zm0 8h6c.55 0 1-.45 1-1v-4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v4c0 .55.45 1 1 1zm10 0h6c.55 0 1-.45 1-1v-8c0-.55-.45-1-1-1h-6c-.55 0-1 .45-1 1v8c0 .55.45 1 1 1zm0-10h6c.55 0 1-.45 1-1V4c0-.55-.45-1-1-1h-6c-.55 0-1 .45-1 1v4c0 .55.45 1 1 1z"/></svg>Dash</a>
+                    <a class="tab-item active" onclick="navigateToBarber('scr-barber-profile')"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5-4-8-4z"/></svg>Profile</a>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <script src="barber.js"></script>
+</body>
+</html>
